@@ -30,6 +30,7 @@ class FileManager:
         archivos = []
         for root, dirs, files in os.walk(self.base_path):
             for file in files:
-                if file.endswith(('.html', '.css', '.js')):
+                # Añadimos .php a la lista de permitidos
+                if file.endswith(('.html', '.css', '.js', '.php')) and "venv" not in root:
                     archivos.append(os.path.relpath(os.path.join(root, file), self.base_path))
         return archivos
