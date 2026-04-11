@@ -6,11 +6,11 @@ from agents.web_corrector import WebCorrector
 def run_automation():
     # 1. Inicializar componentes
     # Usamos la carpeta de prueba 'test_web' por seguridad inicial
-    path_de_prueba = os.path.join(os.getcwd(), "test_web")
-    fm = FileManager(path_de_prueba)
+    path_real = "/home/u332430659/domains/innovaingsac.com/public_html/innovaing"
+    fm = FileManager(path_real)
     agente = WebCorrector(Config.GROQ_API_KEY)
     
-    print(f"--- Iniciando Escaneo en {path_de_prueba} ---")
+    print(f"--- Iniciando Escaneo Real en: {path_real} ---")
     
     # 2. Listar archivos HTML
     archivos = fm.listar_archivos()
